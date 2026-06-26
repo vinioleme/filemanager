@@ -120,3 +120,4 @@ Usei ferramentas de IA (Antigravity e Claude) como assistentes durante o desenvo
 - Estilização com Tailwind CSS
 - Implementação de funcionalidades React (Context API, hooks)
 - Refatorações pontuais de código
+# filemanager
