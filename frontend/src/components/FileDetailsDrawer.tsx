@@ -84,15 +84,12 @@ const FileDetailsDrawer: React.FC<FileDetailsDrawerProps> = ({ file, onClose, on
 
   return (
     <>
-      {/* Backdrop overlay */}
       <div 
         className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 transition-opacity" 
         onClick={onClose}
       />
 
-      {/* Drawer */}
       <div className="fixed top-0 right-0 h-full w-full max-w-[380px] bg-bg-sidebar border-l border-border-subtle shadow-2xl z-50 p-6 flex flex-col justify-between animate-slide-in-right">
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-border-subtle pb-4">
           <h3 className="font-title text-base font-bold text-white">
             Detalhes do Arquivo
@@ -105,14 +102,11 @@ const FileDetailsDrawer: React.FC<FileDetailsDrawerProps> = ({ file, onClose, on
           </button>
         </div>
 
-        {/* Content Details */}
         <div className="flex-1 overflow-y-auto py-6 flex flex-col items-center">
-          {/* File Icon & Preview Block */}
           <div className="w-full aspect-video rounded-xl bg-white/[0.02] border border-border-subtle flex items-center justify-center mb-6">
             {getFileIcon(file.mime)}
           </div>
 
-          {/* Filename */}
           <div className="w-full text-center mb-6">
             <h4 className="text-base font-semibold text-white break-all leading-snug px-2" title={file.nome}>
               {file.nome}
@@ -122,7 +116,6 @@ const FileDetailsDrawer: React.FC<FileDetailsDrawerProps> = ({ file, onClose, on
             </span>
           </div>
 
-          {/* Details list */}
           <div className="w-full flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-border-subtle/50 pb-2.5">
               <span className="text-xs text-text-dim flex items-center gap-2">
@@ -156,7 +149,6 @@ const FileDetailsDrawer: React.FC<FileDetailsDrawerProps> = ({ file, onClose, on
           </div>
         </div>
 
-        {/* Footer Actions */}
         <div className="border-t border-border-subtle pt-4 flex flex-col gap-2.5">
           <button 
             onClick={handleCopyLink}

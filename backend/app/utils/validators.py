@@ -1,6 +1,5 @@
 import re
 
-# Set of commonly allowed file extensions for a generic file manager
 ALLOWED_EXTENSIONS = {
     'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif', 'doc', 'docx',
     'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'tar', 'gz', 'mp3',

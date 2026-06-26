@@ -16,7 +16,6 @@ class FileService:
         if not allowed_file(filename):
             return {'error': 'Tipo de arquivo não permitido ou extensão inválida'}, 400
 
-        # Generate unique storage key
         file_ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
         chave = f"{uuid.uuid4().hex}.{file_ext}" if file_ext else uuid.uuid4().hex
 
@@ -24,14 +23,11 @@ class FileService:
         filepath = os.path.join(upload_folder, chave)
 
         try:
-            # Save file physically
             file.save(filepath)
             
-            # Get details
             tamanho = os.path.getsize(filepath)
             mime = file.content_type or 'application/octet-stream'
 
-            # Save to Database
             new_file = File(
                 user_id=user_id,
                 nome=filename,
@@ -91,11 +87,9 @@ class FileService:
         filepath = os.path.join(upload_folder, file_record.chave)
 
         try:
-            # Delete physical file
             if os.path.exists(filepath):
                 os.remove(filepath)
             
-            # Delete DB record
             db.session.delete(file_record)
             db.session.commit()
 

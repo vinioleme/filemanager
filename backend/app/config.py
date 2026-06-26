@@ -7,6 +7,5 @@ class Config:
     
     JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'default-jwt-secret-key')
     
-    # If UPLOAD_FOLDER is not absolute, resolve it relative to backend root
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', '/app/uploads')
-    MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 10 * 1024 * 1024)) # Default 10MB
+    MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 10 * 1024 * 1024))

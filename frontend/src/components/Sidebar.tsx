@@ -15,7 +15,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
   const { user, logout } = useAuth();
   const [totalSize, setTotalSize] = useState(0);
   const [fileCount, setFileCount] = useState(0);
-  const limitBytes = 100 * 1024 * 1024; // Limit: 100MB
+  const limitBytes = 100 * 1024 * 1024;
 
   const fetchStats = async () => {
     try {
@@ -31,7 +31,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
   useEffect(() => {
     fetchStats();
 
-    // Listen to files-changed events to update sidebar stats in real time
     const handleFilesChanged = () => {
       fetchStats();
     };
@@ -62,7 +61,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
 
   return (
     <aside className="w-[260px] bg-bg-sidebar border-r border-border-subtle flex flex-col justify-between h-screen sticky top-0 text-[0.9rem] z-40 select-none">
-      {/* Top Brand / Logo */}
       <div className="p-6 border-b border-border-subtle">
         <div className="flex items-center gap-3">
           <div className="bg-primary text-white p-2 rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
@@ -74,9 +72,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
         </div>
       </div>
 
-      {/* Action and Navigation Section */}
       <div className="flex-1 px-4 py-6 overflow-y-auto flex flex-col gap-6">
-        {/* Upload Button */}
         <div>
           <button 
             onClick={onUploadClick}
@@ -86,7 +82,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
           </button>
         </div>
 
-        {/* Navigation Menu */}
         <nav className="flex flex-col gap-1">
           {menuItems.map((item) => {
             const isActive = activeTab === item.id;
@@ -122,9 +117,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
         </nav>
       </div>
 
-      {/* Storage and Profile Section */}
       <div className="p-4 border-t border-border-subtle flex flex-col gap-4 bg-bg-sidebar">
-        {/* Storage Widget */}
         <div className="bg-white/[0.02] border border-border-subtle p-3.5 rounded-xl">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[0.75rem] text-text-dim flex items-center gap-1.5 font-medium">
@@ -148,7 +141,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onUploadClic
           </div>
         </div>
 
-        {/* User Card */}
         <div className="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-white/[0.01] border border-border-subtle">
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">

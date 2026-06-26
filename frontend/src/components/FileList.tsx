@@ -153,9 +153,7 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
 
   return (
     <div className="flex flex-col gap-6 animate-fade-in">
-      {/* Filters + Search Row */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        {/* Category Tabs */}
         <div className="flex gap-1.5 overflow-x-auto pb-1 max-w-full">
           {[
             { id: 'all', label: 'Todos' },
@@ -177,7 +175,6 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
             </button>
           ))}
         </div>
-        {/* Search + View Toggle */}
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-[240px] sm:flex-initial">
             <Search size={14} className="text-text-dim absolute left-3 top-1/2 -translate-y-1/2" />
@@ -216,7 +213,6 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
         </div>
       </div>
 
-      {/* Files Content */}
       {filteredAndSortedFiles.length === 0 ? (
         <div className="s-panel p-12 text-center text-text-dim border-dashed border-2">
           <AlertCircle size={36} className="mb-3 text-text-dim opacity-40 mx-auto" />
@@ -224,14 +220,12 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
           <p className="text-xs">Faça upload de novos arquivos ou altere seus filtros.</p>
         </div>
       ) : viewMode === 'grid' ? (
-        /* GRID VIEW */
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-fade-in">
           {filteredAndSortedFiles.map(file => (
             <div
               key={file.id}
               className="s-panel p-4 flex flex-col gap-4 relative group hover:border-primary/30 transition-all duration-200 text-xs text-text-muted"
             >
-              {/* Card Top: Icon & Actions */}
               <div className="flex items-start justify-between">
                 <div className="bg-white/[0.03] border border-border-subtle p-2.5 rounded-xl shrink-0 flex items-center justify-center">
                   {getFileIcon(file.mime)}
@@ -268,7 +262,6 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
                 </div>
               </div>
 
-              {/* Card Middle: File Name */}
               <div className="flex flex-col gap-1 min-w-0">
                 <h4
                   className="font-semibold text-text-main text-sm truncate"
@@ -281,7 +274,6 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
                 </span>
               </div>
 
-              {/* Card Bottom: Size and Date */}
               <div className="flex items-center justify-between border-t border-border-subtle/50 pt-3 text-text-dim text-[11px]">
                 <span className="flex items-center gap-1">
                   <HardDrive size={12} />
@@ -296,7 +288,6 @@ const FileList: React.FC<FileListProps> = ({ files, onRefresh, viewMode, setView
           ))}
         </div>
       ) : (
-        /* LIST VIEW */
         <div className="s-panel overflow-hidden">
           <div className="table-container">
             <table className="w-full border-collapse text-left">

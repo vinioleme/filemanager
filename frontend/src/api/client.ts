@@ -1,8 +1,5 @@
 import axios from 'axios';
 
-// Use the Vite proxy path so all requests go through the dev server,
-// avoiding CORS issues entirely. The proxy in vite.config.ts forwards
-// /api/* → http://backend:5000/*.
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 const client = axios.create({

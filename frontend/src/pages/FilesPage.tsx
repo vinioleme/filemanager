@@ -56,17 +56,14 @@ const FilesPage: React.FC = () => {
 
   return (
     <div className="px-6 md:px-8 py-6 max-w-[1400px] mx-auto flex flex-col gap-6 relative min-h-full">
-      {/* Headless FileUpload (drag-and-drop + sidebar trigger) */}
       <FileUpload onUploadSuccess={fetchFiles} />
 
-      {/* Global Drag and Drop Overlay */}
       <div className={`drag-overlay ${isGlobalDragging ? 'active' : ''}`}>
         <UploadCloud size={64} className="text-primary animate-bounce mb-4" />
         <h2 className="text-xl font-bold font-title text-white mb-2">Solte para fazer upload</h2>
         <p className="text-xs text-text-dim">Seu arquivo será enviado instantaneamente</p>
       </div>
 
-      {/* Page Header */}
       <div className="flex items-center justify-between border-b border-border-subtle pb-4">
         <div className="flex items-center gap-2 text-xs text-text-dim font-medium select-none">
           <span className="flex items-center gap-1">
@@ -88,7 +85,6 @@ const FilesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main content */}
       <div className="flex-1">
         {loading ? (
           <div className="flex flex-col justify-center items-center py-[100px] gap-3">

@@ -16,7 +16,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback(async (file: File) => {
-    const max_size = 10 * 1024 * 1024; // 10MB
+    const max_size = 10 * 1024 * 1024;
     if (file.size > max_size) {
       setMessage({ text: 'O arquivo excede o limite máximo de 10 MB.', type: 'error' });
       setShowNotification(true);
@@ -34,7 +34,6 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
         setProgress(percent);
       });
       setMessage({ text: 'Arquivo enviado com sucesso!', type: 'success' });
-      // Notify other components (like Sidebar stats) that files have changed
       window.dispatchEvent(new CustomEvent('files-changed'));
       onUploadSuccess();
     } catch {
@@ -45,14 +44,12 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
   }, [onUploadSuccess]);
 
   useEffect(() => {
-    // Listen to sidebar trigger event
     const handleTriggerSelect = () => {
       fileInputRef.current?.click();
     };
 
     window.addEventListener('trigger-file-select', handleTriggerSelect);
 
-    // Listen to global drag and drop events
     let dragCounter = 0;
 
     const handleDragEnter = (e: DragEvent) => {
@@ -119,7 +116,6 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
         className="hidden"
       />
 
-      {/* Floating Upload Notification Card (Google Drive Style) */}
       {showNotification && (
         <div className="fixed bottom-6 right-6 z-50 w-[320px] bg-bg-card border border-border-medium rounded-xl shadow-2xl p-4 animate-fade-in flex flex-col gap-3">
           <div className="flex items-center justify-between">

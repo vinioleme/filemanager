@@ -8,7 +8,6 @@ class User(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
 
-    # Relationship to files
     files = db.relationship('File', backref='owner', lazy=True, cascade="all, delete-orphan")
 
     def set_password(self, password):

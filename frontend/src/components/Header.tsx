@@ -12,7 +12,6 @@ const Header: React.FC<HeaderProps> = ({ onUploadClick }) => {
   return (
     <header className="sticky top-0 z-40 w-full bg-bg-sidebar/80 backdrop-blur-md border-b border-border-subtle select-none">
       <div className="max-w-[1400px] mx-auto px-6 h-14 flex items-center justify-between gap-4">
-        {/* Logo */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="bg-primary text-white p-1.5 rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
             <FolderOpen size={18} />
@@ -22,9 +21,7 @@ const Header: React.FC<HeaderProps> = ({ onUploadClick }) => {
           </span>
         </div>
 
-        {/* Right side actions */}
         <div className="flex items-center gap-3">
-          {/* Upload Button */}
           <button
             onClick={onUploadClick}
             className="s-btn-primary py-2 px-4 text-xs flex items-center gap-2"
@@ -33,7 +30,6 @@ const Header: React.FC<HeaderProps> = ({ onUploadClick }) => {
             Novo Upload
           </button>
 
-          {/* User Info + Logout */}
           <div className="flex items-center gap-2 pl-3 border-l border-border-subtle">
             <div className="w-7 h-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
               <UserIcon size={13} className="text-primary" />

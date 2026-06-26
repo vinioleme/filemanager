@@ -8,18 +8,14 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # Enable CORS for communication with frontend
     CORS(app, resources={r"/*": {"origins": "*"}})
 
-    # Initialize extensions
     db.init_app(app)
     jwt.init_app(app)
     migrate.init_app(app, db)
 
-    # Ensure upload folder exists
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-    # Register blueprints
     from app.routes.auth import auth_bp
     from app.routes.files import files_bp
 

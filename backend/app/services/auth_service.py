@@ -34,7 +34,6 @@ class AuthService:
         if not user or not user.check_password(password):
             return {'error': 'E-mail ou senha incorretos'}, 401
 
-        # Generate JWT token valid for 24 hours
         access_token = create_access_token(identity=str(user.id), expires_delta=timedelta(days=1))
         
         return {
