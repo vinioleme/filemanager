@@ -1,0 +1,55 @@
+services:
+  # ── PostgreSQL ────────────────────────────────────────────────────────────
+  db:
+    image: postgres:15-alpine
+    container_name: file_manager_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: filemanager
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d filemanager"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Flask / Python backend ────────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: file_manager_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/filemanager
+      JWT_SECRET_KEY: troque-por-um-segredo-forte
+      UPLOAD_FOLDER: /app/uploads
+      MAX_CONTENT_LENGTH: 10485760
+      FLASK_ENV: development
+      FLASK_DEBUG: 1
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ── React / Vite frontend ─────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: file_manager_frontend
+    restart: always
+    environment:
+      # Vite proxy target – service name resolves inside the Docker network
+      VITE_BACKEND_URL: http://backend:5000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
